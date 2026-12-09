@@ -40,4 +40,26 @@ class MarketplaceCustomerTest {
         assertNull(order.shipping().pickupPoint());
         assertNull(order.shipping().estimatedShippingAt());
     }
+
+    @Test
+    @DisplayName("an address built without a company line has none")
+    void addressWithoutCompanyLineHasNone() {
+        MarketplaceCustomer.Address address = new MarketplaceCustomer.Address(
+                "Anna Nowak", "500600700", "Testowa 1", "00-001", "Warszawa", "PL");
+
+        assertNull(address.company());
+        assertEquals("Anna Nowak", address.name());
+        assertEquals("500600700", address.phone());
+        assertEquals("PL", address.country());
+    }
+
+    @Test
+    @DisplayName("an address keeps the company line the buyer typed for it")
+    void addressKeepsItsCompanyLine() {
+        MarketplaceCustomer.Address address = new MarketplaceCustomer.Address(
+                "Anna Nowak", "Hala sportowa", "500600700", "Testowa 1", "00-001", "Warszawa", "PL");
+
+        assertEquals("Hala sportowa", address.company());
+        assertEquals("Testowa 1", address.street());
+    }
 }
