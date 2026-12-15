@@ -11,4 +11,12 @@ public interface MarketplaceProviderDescriptor extends ProviderDescriptor<Market
     default boolean supportsOfferListing() {
         return false;
     }
+
+    default boolean supportsProductContent() {
+        return false;
+    }
+
+    default boolean supportsCatalog() {
+        return false;
+    }
 }
