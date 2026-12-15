@@ -25,7 +25,9 @@ Two optional, read-only capabilities used to move products between marketplaces.
   `productParameters` (only parameters of the product, with `required` meaning required to create it) and
   `contentRules` (image, name and description limits).
 
-Both throw `MarketplaceRateLimitedException` when the marketplace throttles the caller.
+Both throw `MarketplaceRateLimitedException` when the marketplace throttles the caller. Arguments (ids, EAN,
+product name, category id) must be non-null. A rate limit fails the whole `read` call and discards batches
+already read, so pass at most about one listing page of ids (~100) per call.
 
 ## Customer returns (0.6.0)
 
