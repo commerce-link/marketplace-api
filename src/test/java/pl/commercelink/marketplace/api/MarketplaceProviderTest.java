@@ -1,9 +1,11 @@
 package pl.commercelink.marketplace.api;
 
 import org.junit.jupiter.api.Test;
+import pl.commercelink.provider.api.ProviderField;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -90,6 +92,46 @@ class MarketplaceProviderTest {
     void providerHasNoOfferListingByDefault() {
         // when / then
         assertTrue(new RecordingProvider().offers().isEmpty());
+    }
+
+    @Test
+    void productContentAndCatalogAreEmptyByDefault() {
+        // given
+        RecordingProvider provider = new RecordingProvider();
+
+        // when / then
+        assertTrue(provider.productContent().isEmpty());
+        assertTrue(provider.catalog().isEmpty());
+    }
+
+    @Test
+    void descriptorDoesNotAdvertiseReadCapabilitiesByDefault() {
+        // given
+        MarketplaceProviderDescriptor descriptor = new MarketplaceProviderDescriptor() {
+            @Override
+            public String name() {
+                return "test";
+            }
+
+            @Override
+            public String displayName() {
+                return "Test";
+            }
+
+            @Override
+            public List<ProviderField> configurationFields() {
+                return List.of();
+            }
+
+            @Override
+            public MarketplaceProvider create(Map<String, String> config) {
+                return null;
+            }
+        };
+
+        // when / then
+        assertFalse(descriptor.supportsProductContent());
+        assertFalse(descriptor.supportsCatalog());
     }
 
     @Test

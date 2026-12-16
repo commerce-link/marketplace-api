@@ -10,6 +10,25 @@ This library extends the [provider-api](https://github.com/commerce-link/provide
 
 Concrete implementations are discovered at runtime via `ServiceLoader`. See the [provider-api README](https://github.com/commerce-link/provider-api) for registration details.
 
+## Product content and catalog (0.10.0)
+
+Two optional, read-only capabilities used to move products between marketplaces. Both default to empty
+(`MarketplaceProvider.productContent()`, `catalog()`), advertised by `supportsProductContent()` and
+`supportsCatalog()` on the descriptor.
+
+- `MarketplaceProductContent.read(productIds)` returns the content the marketplace holds for its catalog
+  products (title, description, images, brand, EANs, category), uncleaned. The key is
+  `MarketplaceListedOffer.productId` (the marketplace's own product id, added to listed offers in 0.10.0;
+  null when the marketplace does not report one). Unknown ids are absent from the result. Allegro is never a
+  content source: its API terms forbid reusing product content, so it does not implement this capability.
+- `MarketplaceCatalog` describes the marketplace as a target: `findByEan`, `suggestCategories`,
+  `productParameters` (only parameters of the product, with `required` meaning required to create it) and
+  `contentRules` (image, name and description limits).
+
+Both throw `MarketplaceRateLimitedException` when the marketplace throttles the caller. Arguments (ids, EAN,
+product name, category id) must be non-null. A rate limit fails the whole `read` call and discards batches
+already read, so pass at most about one listing page of ids (~100) per call.
+
 ## Customer returns (0.6.0)
 
 `MarketplaceProvider.returns()` returns `Optional<MarketplaceReturns>`; the default is empty, meaning

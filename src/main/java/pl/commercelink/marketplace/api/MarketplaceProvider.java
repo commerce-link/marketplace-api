@@ -56,4 +56,20 @@ public interface MarketplaceProvider {
     default Optional<MarketplaceOffers> offers() {
         return Optional.empty();
     }
+
+    /**
+     * Read-only access to the product content the marketplace holds. Empty when the marketplace
+     * exposes none, or its terms forbid reusing it; the app then cannot copy content from it.
+     */
+    default Optional<MarketplaceProductContent> productContent() {
+        return Optional.empty();
+    }
+
+    /**
+     * Read-only access to the marketplace's catalog and product requirements. Empty when the
+     * marketplace exposes no such API; the app then cannot prepare products for it.
+     */
+    default Optional<MarketplaceCatalog> catalog() {
+        return Optional.empty();
+    }
 }
