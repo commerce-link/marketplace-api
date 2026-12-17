@@ -30,6 +30,22 @@ Both throw `MarketplaceRateLimitedException` when the marketplace throttles the 
 product name, category id) must be non-null. A rate limit fails the whole `read` call and discards batches
 already read, so pass at most about one listing page of ids (~100) per call.
 
+## Product creation (0.12.0)
+
+`MarketplaceProvider.productCreation()` returns `Optional<MarketplaceProductCreation>`; the default is empty
+(the marketplace cannot create products). Every call throws `MarketplaceRateLimitedException` on throttling.
+
+- `uploadImage(sourceUrl)` returns the address to put in a `ProductDraft`, or empty when the marketplace
+  refuses the image.
+- `submit(draft)` makes one request and returns a `ProductSubmission`: `Submitted` (accepted, may still be
+  pending), `Duplicate` (a catalog product with the same EANs exists; carries its id) or `Rejected` (with the
+  marketplace's messages). Any exception other than `MarketplaceRateLimitedException` means the outcome is
+  unknown: the product may have been created, so do not blindly resubmit; check `status` or look it up by EAN.
+- `status(productId)` returns `PENDING`, `LISTED` (with the catalog product id) or `NOT_FOUND`.
+
+`ContentRules` gained `maxDescriptionBytes` (null = no limit; the 4-argument constructor still works), and
+`MarketplaceCatalog.productParameters` throws `MarketplaceCategoryNotFoundException` for an unknown category.
+
 ## Customer returns (0.6.0)
 
 `MarketplaceProvider.returns()` returns `Optional<MarketplaceReturns>`; the default is empty, meaning
