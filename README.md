@@ -22,7 +22,8 @@ Two optional, read-only capabilities used to move products between marketplaces.
   null when the marketplace does not report one). Unknown ids are absent from the result. Allegro is never a
   content source: its API terms forbid reusing product content, so it does not implement this capability.
 - `MarketplaceCatalog` describes the marketplace as a target: `findByEan`, `suggestCategories`,
-  `productParameters` (only parameters of the product, with `required` meaning required to create it) and
+  `productParameters` (only parameters of the product, with `required` meaning required to create it, plus
+  `multipleChoices`, `maxLength` and `precision` limits) and
   `contentRules` (image, name and description limits).
 
 Both throw `MarketplaceRateLimitedException` when the marketplace throttles the caller. Arguments (ids, EAN,
