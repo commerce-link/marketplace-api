@@ -19,6 +19,8 @@ public interface MarketplaceCatalog {
     /**
      * Only parameters that describe the product itself, not the offer. {@link ProductParameter#required()}
      * means required to create the product.
+     *
+     * @throws MarketplaceCategoryNotFoundException when the marketplace has no such category
      */
     List<ProductParameter> productParameters(String categoryId);
 

@@ -105,6 +105,12 @@ class MarketplaceProviderTest {
     }
 
     @Test
+    void providerHasNoProductCreationByDefault() {
+        // when / then
+        assertTrue(new RecordingProvider().productCreation().isEmpty());
+    }
+
+    @Test
     void descriptorDoesNotAdvertiseReadCapabilitiesByDefault() {
         // given
         MarketplaceProviderDescriptor descriptor = new MarketplaceProviderDescriptor() {

@@ -72,4 +72,12 @@ public interface MarketplaceProvider {
     default Optional<MarketplaceCatalog> catalog() {
         return Optional.empty();
     }
+
+    /**
+     * Creating products in the marketplace's catalog. Empty when the marketplace exposes no such
+     * API; the app then cannot create products on it.
+     */
+    default Optional<MarketplaceProductCreation> productCreation() {
+        return Optional.empty();
+    }
 }
